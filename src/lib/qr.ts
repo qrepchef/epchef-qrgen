@@ -258,7 +258,11 @@ function tryInlineSvgLogo(dataUrl: string, x: number, y: number, sizePx: number)
     else viewBox = "0 0 100 100";
   }
 
-  return `<svg x="${x}" y="${y}" width="${sizePx}" height="${sizePx}" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" overflow="visible">${inner}</svg>`;
+  // Riporta le dichiarazioni di namespace del tag originale (es. xmlns:serif di Affinity):
+  // il contenuto può usare quei prefissi e senza dichiarazione l'XML è invalido.
+  const nsDecls = (attrs.match(/xmlns:[a-zA-Z_][\w.-]*\s*=\s*["'][^"']*["']/gi) ?? []).join(" ");
+
+  return `<svg ${nsDecls} x="${x}" y="${y}" width="${sizePx}" height="${sizePx}" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" overflow="visible">${inner}</svg>`;
 }
 
 function renderFinderPattern(
