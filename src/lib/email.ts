@@ -36,14 +36,14 @@ export async function sendEmail(args: SendArgs): Promise<{ ok: boolean; reason?:
 function shell(title: string, body: string): string {
   return `<!doctype html>
 <html lang="it"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title></head>
-<body style="margin:0;padding:0;background:#f6f5f1;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;color:#04081a;">
+<body style="margin:0;padding:0;background:#F6F1E8;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;color:#091D19;">
   <div style="max-width:560px;margin:0 auto;padding:32px 16px;">
     <div style="background:#ffffff;border:1px solid #dedede;border-radius:14px;padding:28px;">
-      <div style="font-weight:700;font-size:18px;color:#002252;margin-bottom:20px;">QRGen</div>
+      <div style="font-weight:700;font-size:18px;color:#1F5D3B;margin-bottom:20px;">QRGen</div>
       ${body}
     </div>
     <p style="text-align:center;color:#71727b;font-size:12px;margin-top:20px;">
-      Hai ricevuto questa email perché hai un account su <a href="${appUrl}" style="color:#002252;">${appUrl.replace(/^https?:\/\//, "")}</a>.
+      Hai ricevuto questa email perché hai un account su <a href="${appUrl}" style="color:#1F5D3B;">${appUrl.replace(/^https?:\/\//, "")}</a>.
     </p>
   </div>
 </body></html>`;
@@ -58,14 +58,14 @@ export function welcomeEmail(toEmail: string, name?: string | null): SendArgs {
   const html = shell(
     "Benvenuto su QRGen",
     `
-      <h1 style="margin:0 0 12px;font-size:22px;color:#04081a;">Benvenuto su QRGen 🎉</h1>
-      <p style="margin:0 0 16px;line-height:1.5;color:#04081a;">${greeting}</p>
-      <p style="margin:0 0 16px;line-height:1.5;color:#04081a;">
+      <h1 style="margin:0 0 12px;font-size:22px;color:#091D19;">Benvenuto su QRGen 🎉</h1>
+      <p style="margin:0 0 16px;line-height:1.5;color:#091D19;">${greeting}</p>
+      <p style="margin:0 0 16px;line-height:1.5;color:#091D19;">
         Il tuo account è stato creato con successo. Ora puoi generare QR code dinamici,
         modificare la destinazione in qualsiasi momento e monitorare ogni scansione.
       </p>
       <p style="margin:24px 0;">
-        <a href="${appUrl}/dashboard" style="display:inline-block;background:#002252;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;">Vai al dashboard</a>
+        <a href="${appUrl}/dashboard" style="display:inline-block;background:#1F5D3B;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;">Vai al dashboard</a>
       </p>
       <p style="margin:0;line-height:1.5;color:#71727b;font-size:13px;">
         Domande? Rispondi a questa email.
@@ -81,13 +81,13 @@ export function registrationReceivedEmail(toEmail: string, name?: string | null)
   const html = shell(
     "Registrazione ricevuta",
     `
-      <h1 style="margin:0 0 12px;font-size:22px;color:#04081a;">Registrazione ricevuta</h1>
-      <p style="margin:0 0 16px;line-height:1.5;color:#04081a;">${greeting}</p>
-      <p style="margin:0 0 16px;line-height:1.5;color:#04081a;">
+      <h1 style="margin:0 0 12px;font-size:22px;color:#091D19;">Registrazione ricevuta</h1>
+      <p style="margin:0 0 16px;line-height:1.5;color:#091D19;">${greeting}</p>
+      <p style="margin:0 0 16px;line-height:1.5;color:#091D19;">
         Abbiamo ricevuto la tua registrazione su QRGen. Il tuo account è <strong>in attesa di approvazione</strong>
         da parte dell'amministratore.
       </p>
-      <p style="margin:0 0 16px;line-height:1.5;color:#04081a;">
+      <p style="margin:0 0 16px;line-height:1.5;color:#091D19;">
         Ti invieremo un'altra email appena sarà attivo: a quel punto potrai accedere normalmente.
       </p>
     `
@@ -101,13 +101,13 @@ export function accountApprovedEmail(toEmail: string, name?: string | null): Sen
   const html = shell(
     "Account attivato",
     `
-      <h1 style="margin:0 0 12px;font-size:22px;color:#04081a;">Il tuo account è attivo</h1>
-      <p style="margin:0 0 16px;line-height:1.5;color:#04081a;">${greeting}</p>
-      <p style="margin:0 0 16px;line-height:1.5;color:#04081a;">
+      <h1 style="margin:0 0 12px;font-size:22px;color:#091D19;">Il tuo account è attivo</h1>
+      <p style="margin:0 0 16px;line-height:1.5;color:#091D19;">${greeting}</p>
+      <p style="margin:0 0 16px;line-height:1.5;color:#091D19;">
         Il tuo account QRGen è stato <strong>approvato</strong>. Ora puoi accedere e iniziare a generare i tuoi QR code.
       </p>
       <p style="margin:24px 0;">
-        <a href="${appUrl}/login" style="display:inline-block;background:#002252;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;">Accedi ora</a>
+        <a href="${appUrl}/login" style="display:inline-block;background:#1F5D3B;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;">Accedi ora</a>
       </p>
     `
   );
@@ -119,8 +119,8 @@ export function newRegistrationAdminEmail(toEmail: string, newUserEmail: string,
   const html = shell(
     "Nuova registrazione da approvare",
     `
-      <h1 style="margin:0 0 12px;font-size:22px;color:#04081a;">Nuova registrazione da approvare</h1>
-      <p style="margin:0 0 16px;line-height:1.5;color:#04081a;">
+      <h1 style="margin:0 0 12px;font-size:22px;color:#091D19;">Nuova registrazione da approvare</h1>
+      <p style="margin:0 0 16px;line-height:1.5;color:#091D19;">
         Un nuovo utente si è registrato ed è in attesa della tua approvazione:
       </p>
       <table style="font-size:14px;margin:0 0 16px;border-collapse:collapse;">
@@ -128,7 +128,7 @@ export function newRegistrationAdminEmail(toEmail: string, newUserEmail: string,
         ${newUserName ? `<tr><td style="color:#71727b;padding:2px 8px 2px 0;">Nome</td><td>${escapeHtml(newUserName)}</td></tr>` : ""}
       </table>
       <p style="margin:24px 0;">
-        <a href="${appUrl}/admin/users" style="display:inline-block;background:#002252;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;">Gestisci le approvazioni</a>
+        <a href="${appUrl}/admin/users" style="display:inline-block;background:#1F5D3B;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;">Gestisci le approvazioni</a>
       </p>
     `
   );
@@ -154,7 +154,7 @@ export function reviewNotificationEmail(args: {
   const contactRows = [
     reviewerName ? `<tr><td style="color:#71727b;padding:2px 8px 2px 0;">Nome</td><td>${escapeHtml(reviewerName)}</td></tr>` : "",
     reviewerEmail
-      ? `<tr><td style="color:#71727b;padding:2px 8px 2px 0;">Email</td><td><a href="mailto:${escapeHtml(reviewerEmail)}" style="color:#002252;">${escapeHtml(reviewerEmail)}</a></td></tr>`
+      ? `<tr><td style="color:#71727b;padding:2px 8px 2px 0;">Email</td><td><a href="mailto:${escapeHtml(reviewerEmail)}" style="color:#1F5D3B;">${escapeHtml(reviewerEmail)}</a></td></tr>`
       : "",
   ]
     .filter(Boolean)
@@ -163,18 +163,18 @@ export function reviewNotificationEmail(args: {
   const html = shell(
     `Nuova recensione — ${qrName}`,
     `
-      <h1 style="margin:0 0 4px;font-size:22px;color:#04081a;">Nuova recensione ricevuta</h1>
-      <p style="margin:0 0 16px;line-height:1.5;color:#71727b;font-size:14px;">QR: <strong style="color:#04081a;">${escapeHtml(qrName)}</strong></p>
+      <h1 style="margin:0 0 4px;font-size:22px;color:#091D19;">Nuova recensione ricevuta</h1>
+      <p style="margin:0 0 16px;line-height:1.5;color:#71727b;font-size:14px;">QR: <strong style="color:#091D19;">${escapeHtml(qrName)}</strong></p>
       <div style="font-size:26px;line-height:1;margin:0 0 6px;">${starsHtml}</div>
       <p style="margin:0 0 16px;color:#71727b;font-size:13px;">${safeRating}/5${low ? " · valutazione bassa, valuta di ricontattare il cliente" : ""}</p>
       ${
         comment
-          ? `<blockquote style="margin:0 0 16px;padding:12px 16px;background:#f6f5f1;border-left:3px solid #002252;border-radius:6px;line-height:1.5;color:#04081a;">${escapeHtml(comment)}</blockquote>`
+          ? `<blockquote style="margin:0 0 16px;padding:12px 16px;background:#F6F1E8;border-left:3px solid #1F5D3B;border-radius:6px;line-height:1.5;color:#091D19;">${escapeHtml(comment)}</blockquote>`
           : `<p style="margin:0 0 16px;color:#71727b;font-style:italic;">Nessun commento lasciato.</p>`
       }
       ${contactRows ? `<table style="font-size:13px;margin:0 0 16px;border-collapse:collapse;">${contactRows}</table>` : ""}
       <p style="margin:24px 0 0;">
-        <a href="${detailUrl}" style="display:inline-block;background:#002252;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;">Vedi tutte le recensioni</a>
+        <a href="${detailUrl}" style="display:inline-block;background:#1F5D3B;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;">Vedi tutte le recensioni</a>
       </p>
     `
   );
@@ -189,18 +189,18 @@ export function passwordResetEmail(toEmail: string, resetUrl: string, name?: str
   const html = shell(
     "Reset della password",
     `
-      <h1 style="margin:0 0 12px;font-size:22px;color:#04081a;">Reset della password</h1>
-      <p style="margin:0 0 16px;line-height:1.5;color:#04081a;">${greeting}</p>
-      <p style="margin:0 0 16px;line-height:1.5;color:#04081a;">
+      <h1 style="margin:0 0 12px;font-size:22px;color:#091D19;">Reset della password</h1>
+      <p style="margin:0 0 16px;line-height:1.5;color:#091D19;">${greeting}</p>
+      <p style="margin:0 0 16px;line-height:1.5;color:#091D19;">
         Abbiamo ricevuto una richiesta di reset della password per il tuo account.
         Clicca il pulsante qui sotto per impostarne una nuova. Il link scade tra <strong>1 ora</strong>.
       </p>
       <p style="margin:24px 0;">
-        <a href="${resetUrl}" style="display:inline-block;background:#002252;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;">Reimposta password</a>
+        <a href="${resetUrl}" style="display:inline-block;background:#1F5D3B;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;">Reimposta password</a>
       </p>
       <p style="margin:0 0 12px;line-height:1.5;color:#71727b;font-size:13px;">
         Se il pulsante non funziona, copia e incolla questo link nel browser:<br>
-        <span style="word-break:break-all;color:#04081a;">${resetUrl}</span>
+        <span style="word-break:break-all;color:#091D19;">${resetUrl}</span>
       </p>
       <p style="margin:16px 0 0;line-height:1.5;color:#71727b;font-size:13px;">
         Se non hai richiesto tu il reset puoi ignorare questa email — la tua password non cambierà.

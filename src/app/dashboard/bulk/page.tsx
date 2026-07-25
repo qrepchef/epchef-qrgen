@@ -23,8 +23,8 @@ export default function BulkPage() {
         </p>
         <pre className="text-xs font-mono bg-bg-elevated p-3 rounded border border-border overflow-x-auto">
 {`name,targetUrl,fgColor,bgColor,customShortCode
-Relis Valutazione,https://relisimmobiliare.it/valutazione,#002252,#FFFFFF,relis-val
-Relis Affitti,https://relisimmobiliare.it/affitti,,,
+Menu Degustazione,https://chefemanuelepittalis.com,#122A24,#FFFFFF,menu-deg
+Contatti Chef,https://chefemanuelepittalis.com/contatti,,,
 Menu Estate,https://ristorante.it/menu-estate,#000000,,menu-estate`}
         </pre>
         <ul className="text-xs text-muted mt-3 space-y-1">

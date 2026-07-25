@@ -124,10 +124,10 @@ function renderMonthlyReportHtml(args: {
       (q) => `
       <tr>
         <td style="padding:10px 12px;border-bottom:1px solid #eee;">
-          <div style="font-weight:600;color:#04081a;">${escapeHtml(q.name)}</div>
+          <div style="font-weight:600;color:#091D19;">${escapeHtml(q.name)}</div>
           ${q.shortCode ? `<div style="font-family:monospace;font-size:11px;color:#71727b;">/q/${escapeHtml(q.shortCode)}</div>` : ""}
         </td>
-        <td style="padding:10px 12px;border-bottom:1px solid #eee;text-align:right;font-weight:700;color:#002252;">${q.total}</td>
+        <td style="padding:10px 12px;border-bottom:1px solid #eee;text-align:right;font-weight:700;color:#1F5D3B;">${q.total}</td>
         <td style="padding:10px 12px;border-bottom:1px solid #eee;color:#555;font-size:13px;">${escapeHtml(q.topCountry)}</td>
         <td style="padding:10px 12px;border-bottom:1px solid #eee;color:#555;font-size:13px;">${escapeHtml(q.topDevice)}</td>
       </tr>`
@@ -136,18 +136,18 @@ function renderMonthlyReportHtml(args: {
 
   return `<!doctype html>
 <html lang="it"><head><meta charset="utf-8"><title>Report scansioni — ${escapeHtml(args.monthName)}</title></head>
-<body style="margin:0;padding:0;background:#f6f5f1;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;color:#04081a;">
+<body style="margin:0;padding:0;background:#F6F1E8;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;color:#091D19;">
   <div style="max-width:640px;margin:0 auto;padding:32px 16px;">
     <div style="background:#ffffff;border:1px solid #dedede;border-radius:14px;padding:28px;">
-      <div style="font-weight:700;font-size:18px;color:#002252;margin-bottom:20px;">QRGen</div>
-      <h1 style="margin:0 0 12px;font-size:22px;color:#04081a;">Report ${escapeHtml(args.monthName)}</h1>
+      <div style="font-weight:700;font-size:18px;color:#1F5D3B;margin-bottom:20px;">QRGen</div>
+      <h1 style="margin:0 0 12px;font-size:22px;color:#091D19;">Report ${escapeHtml(args.monthName)}</h1>
       <p style="margin:0 0 16px;line-height:1.5;">${greeting}</p>
       <p style="margin:0 0 24px;line-height:1.5;">
-        Nel periodo i tuoi QR code hanno totalizzato <strong style="color:#002252;font-size:18px;">${args.grandTotal}</strong> scansioni umane (escluse anteprime social e crawler).
+        Nel periodo i tuoi QR code hanno totalizzato <strong style="color:#1F5D3B;font-size:18px;">${args.grandTotal}</strong> scansioni umane (escluse anteprime social e crawler).
       </p>
       <table style="width:100%;border-collapse:collapse;font-size:14px;">
         <thead>
-          <tr style="background:#f6f5f1;text-align:left;">
+          <tr style="background:#F6F1E8;text-align:left;">
             <th style="padding:10px 12px;font-weight:600;font-size:12px;color:#555;">QR</th>
             <th style="padding:10px 12px;font-weight:600;font-size:12px;color:#555;text-align:right;">Scansioni</th>
             <th style="padding:10px 12px;font-weight:600;font-size:12px;color:#555;">Top paese</th>
@@ -158,7 +158,7 @@ function renderMonthlyReportHtml(args: {
       </table>
       ${args.othersCount > 0 ? `<p style="margin:12px 0 0;color:#71727b;font-size:12px;">+ altri ${args.othersCount} QR con scansioni</p>` : ""}
       <p style="margin:24px 0;">
-        <a href="${appUrl}/dashboard" style="display:inline-block;background:#002252;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;">Apri il dashboard</a>
+        <a href="${appUrl}/dashboard" style="display:inline-block;background:#1F5D3B;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;">Apri il dashboard</a>
       </p>
       <p style="margin:0;color:#71727b;font-size:12px;">Report automatico mensile. Per disattivarlo rispondi a questa email.</p>
     </div>

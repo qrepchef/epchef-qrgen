@@ -15,8 +15,8 @@ import {
   Cell,
 } from "recharts";
 
-const ACCENT = "#002252";
-const PALETTE = ["#002252", "#0EA5E9", "#10B981", "#F59E0B", "#EF4444", "#EC4899", "#8B5CF6", "#14B8A6"];
+const ACCENT = "#1F5D3B";
+const PALETTE = ["#1F5D3B", "#D8AD5E", "#122A24", "#4AA485", "#B4884B", "#EF4444", "#0EA5E9", "#8B5CF6"];
 
 export function ScansOverTimeChart({ data }: { data: { date: string; scans: number }[] }) {
   return (

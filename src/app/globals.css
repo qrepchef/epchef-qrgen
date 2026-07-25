@@ -3,35 +3,35 @@
 @tailwind utilities;
 
 :root {
-  /* GMWEB brand palette — light theme */
-  --bg: 246 245 241;       /* #f6f5f1 — warm off-white (fg-primary GMWEB invertito) */
-  --bg-elevated: 252 251 247;
-  --fg: 4 8 26;            /* #04081a — fg-on-light GMWEB */
-  --muted: 113 115 123;    /* navy diluito su bg warm */
-  --border: 222 221 220;
-  --border-strong: 200 198 195;
-  --card: 255 255 255;     /* bianco pulito per emergere dal bg warm */
-  --accent: 0 34 82;       /* #002252 — navy brand */
-  --accent-fg: 255 255 255; /* white per leggibilità su navy */
-  --accent-glow: 0 34 82;
-  --violet: 0 34 82;       /* #002252 — sostituito */
-  --sky-purple: 0 34 82;   /* #002252 — sostituito */
+  /* EPCHEF brand palette (da chefemanuelepittalis.com) — light theme */
+  --bg: 246 241 232;       /* #F6F1E8 — crema */
+  --bg-elevated: 254 252 247; /* #FEFCF7 */
+  --fg: 9 29 25;           /* #091D19 — verde quasi nero (testo sito) */
+  --muted: 92 104 98;      /* verde-grigio diluito su crema */
+  --border: 228 220 202;
+  --border-strong: 203 192 166;
+  --card: 255 253 248;     /* bianco caldo per emergere dal crema */
+  --accent: 31 93 59;      /* #1F5D3B — verde brand */
+  --accent-fg: 255 255 255;
+  --accent-glow: 216 173 94; /* #D8AD5E — oro brand */
+  --violet: 31 93 59;
+  --sky-purple: 31 93 59;
   --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
 }
 
 .dark {
-  --bg: 5 6 10;
-  --bg-elevated: 10 11 16;
-  --fg: 246 245 241;
-  --muted: 138 137 137;
-  --border: 30 31 36;
-  --border-strong: 50 52 58;
-  --card: 15 16 21;
-  --accent: 0 34 82;
-  --accent-fg: 255 255 255;
-  --accent-glow: 0 34 82;
-  --violet: 0 34 82;
-  --sky-purple: 0 34 82;
+  --bg: 11 21 18;          /* verde scurissimo, base #122A24 */
+  --bg-elevated: 16 28 24;
+  --fg: 246 241 232;       /* crema */
+  --muted: 148 158 148;
+  --border: 34 48 42;
+  --border-strong: 58 76 66;
+  --card: 18 32 27;
+  --accent: 216 173 94;    /* oro su dark — contrasto alto */
+  --accent-fg: 18 42 36;   /* #122A24 su bottoni oro */
+  --accent-glow: 216 173 94;
+  --violet: 216 173 94;
+  --sky-purple: 216 173 94;
 }
 
 * {

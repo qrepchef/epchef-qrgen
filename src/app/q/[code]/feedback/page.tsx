@@ -36,7 +36,7 @@ export default async function FeedbackPage({ params }: { params: Promise<{ code:
   const limitReached = qr.scanLimit ? qr._count.scans >= qr.scanLimit : false;
   const closed = !qr.isActive || expired || limitReached;
 
-  const accent = qr.fgColor && /^#[0-9a-fA-F]{6}$/.test(qr.fgColor) ? qr.fgColor : "#002252";
+  const accent = qr.fgColor && /^#[0-9a-fA-F]{6}$/.test(qr.fgColor) ? qr.fgColor : "#122A24";
 
   return (
     <div className="min-h-screen flex items-center justify-center px-6 py-12">

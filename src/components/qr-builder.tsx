@@ -49,7 +49,7 @@ type Initial = {
 
 const PRESET_COLORS = [
   "#000000",
-  "#002252",
+  "#122A24",
   "#0EA5E9",
   "#10B981",
   "#F59E0B",
