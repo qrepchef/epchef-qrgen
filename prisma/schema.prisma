@@ -1,0 +1,182 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  passwordHash  String?
+  image         String?
+  emailVerified DateTime?
+  role          String    @default("user") // "user" | "admin"
+  status        String    @default("pending") // "pending" | "approved" — i nuovi iscritti vanno approvati dal superadmin
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  qrCodes  QrCode[]
+  accounts Account[]
+  sessions Session[]
+  passwordResetTokens PasswordResetToken[]
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model QrCode {
+  id           String   @id @default(cuid())
+  userId       String
+  name         String
+  type         String   @default("dynamic") // "static" | "dynamic"
+  shortCode    String?  @unique // for dynamic QRs, null for static
+  targetUrl    String   // destination URL (for dynamic) or encoded content (for static)
+  payloadJson  String?  // JSON-serialized structured input (vCard fields, WiFi fields, etc.) for round-trip editing
+  contentType  String   @default("url") // url | text | wifi | email | phone | sms | whatsapp | vcard
+  isActive     Boolean  @default(true)
+  passwordHash String?  // optional password protection
+  expiresAt    DateTime?
+  scanLimit    Int?     // optional scan limit
+  locked       Boolean  @default(false) // se true, impedisce edit (richiede sblocco con password account)
+  lockedAt     DateTime?
+
+  // UTM parameters appesi al targetUrl al momento del redirect (per Google Analytics, Meta Ads, ecc.)
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  utmTerm     String?
+  utmContent  String?
+
+  // Branded landing intermedia (mostra logo + nome cliente prima del redirect)
+  useBrandedLanding Boolean @default(false)
+  brandedLandingMessage String? // opzionale, mostrato sotto il logo
+  brandedLandingButton  String? // opzionale, label del bottone "vai ora"
+
+  // A/B testing: se targetUrlB è settato, splitB% delle scansioni va a targetUrlB
+  targetUrlB String?
+  splitB     Int?    // 1..99, null = no A/B
+
+  // Link condivisibile con il cliente (read-only analytics, no login)
+  shareToken String? @unique
+
+  // Feedback / Review QR (contentType = "feedback"): pagina hosted con stelle + commento.
+  // Dopo l'invio mostra a TUTTI un invito a lasciare recensione pubblica (Google/TripAdvisor).
+  feedbackPublicUrl      String?  // link recensione pubblica mostrato dopo l'invio
+  feedbackHeading        String?  // titolo della pagina (default: "Com'è andata?")
+  feedbackThankYou       String?  // messaggio di ringraziamento (override del default)
+  feedbackCtaLabel       String?  // label bottone recensione pubblica (default: "Lascia una recensione")
+  feedbackCollectContact Boolean  @default(true) // chiede nome/email facoltativi al recensore
+
+  // Customization (JSON-serialized in SQLite)
+  fgColor      String   @default("#000000")
+  bgColor      String   @default("#FFFFFF")
+  gradient     String?  // JSON: {from, to, type}
+  dotStyle     String   @default("square") // square | rounded | dots
+  cornerStyle  String   @default("square") // square | rounded | extra-rounded
+  logoDataUrl  String?  // base64 logo
+  logoSize     Int      @default(20) // percentage of QR size (5-40)
+  logoPadding  Int      @default(12) // percentage of logo size (0-30) — space between logo and bg frame
+  logoRadius   Int      @default(20) // percentage (0-50) — 50 = perfectly round bg
+  logoBgColor  String?  // null = match QR bg; "transparent" = none; hex = custom
+  errorLevel   String   @default("M") // L | M | Q | H
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scans   Scan[]
+  reviews Review[]
+
+  @@index([userId])
+  @@index([shortCode])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  qrCodeId  String
+  rating    Int      // 1..5
+  comment   String?
+  name      String?  // facoltativo
+  email     String?  // facoltativo (per ricontattare clienti insoddisfatti)
+  ipHash    String?  // IP anonimizzato (SHA256 + salt), per anti-spam soft
+  country   String?
+  city      String?
+  createdAt DateTime @default(now())
+
+  qrCode QrCode @relation(fields: [qrCodeId], references: [id], onDelete: Cascade)
+
+  @@index([qrCodeId])
+  @@index([createdAt])
+}
+
+model Scan {
+  id        String   @id @default(cuid())
+  qrCodeId  String
+  timestamp DateTime @default(now())
+
+  ipHash    String?  // anonymized IP (SHA256 + salt)
+  country   String?
+  region    String?
+  city      String?
+  latitude  Float?
+  longitude Float?
+
+  userAgent String?
+  device    String?  // mobile | tablet | desktop
+  os        String?
+  browser   String?
+  isBot     Boolean  @default(false)
+
+  referrer  String?
+  variant   String?  // "A" o "B" per A/B testing, null se non in test
+
+  qrCode QrCode @relation(fields: [qrCodeId], references: [id], onDelete: Cascade)
+
+  @@index([qrCodeId])
+  @@index([timestamp])
+  @@index([country])
+}

@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: qrgen-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: qrgen
+      POSTGRES_PASSWORD: qrgen
+      POSTGRES_DB: qrgen
+    ports:
+      - "5433:5432"
+    volumes:
+      - qrgen-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qrgen -d qrgen"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  qrgen-pgdata:
