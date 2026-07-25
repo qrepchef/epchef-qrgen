@@ -357,6 +357,10 @@ export function QrBuilder({ initial, shortDomain, shortUrlBase }: { initial?: In
           await createQrAction(input);
         }
       } catch (err) {
+        // redirect() delle server action lancia NEXT_REDIRECT: va rilanciato, non è un errore
+        if (err && typeof err === "object" && "digest" in err && String((err as { digest: string }).digest).startsWith("NEXT_REDIRECT")) {
+          throw err;
+        }
         setError(err instanceof Error ? err.message : "Qualcosa è andato storto");
       }
     });
