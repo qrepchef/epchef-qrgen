@@ -15,6 +15,7 @@ export default async function IntroPage({ params }: { params: Promise<{ code: st
     select: {
       name: true,
       logoDataUrl: true,
+      fgColor: true,
       bgColor: true,
       isActive: true,
       useBrandedLanding: true,
@@ -27,6 +28,9 @@ export default async function IntroPage({ params }: { params: Promise<{ code: st
   // L'edge route, raggiunta con ?go=1, salta la landing e fa il redirect vero
   const continueUrl = `/q/${code}?go=1`;
 
+  // Testi col colore dei moduli del QR: leggibili sul bgColor per costruzione
+  const accent = /^#[0-9a-fA-F]{6}$/.test(qr.fgColor ?? "") ? qr.fgColor : "#122A24";
+
   return (
     <div className="min-h-screen flex items-center justify-center px-6">
       <div className="card p-10 w-full max-w-md text-center" style={{ background: qr.bgColor }}>
@@ -38,11 +42,11 @@ export default async function IntroPage({ params }: { params: Promise<{ code: st
             ✨
           </div>
         )}
-        <h1 className="text-xl font-bold" style={{ color: "#000" }}>
+        <h1 className="text-xl font-bold" style={{ color: accent }}>
           {qr.name}
         </h1>
         {qr.brandedLandingMessage && (
-          <p className="text-sm mt-2" style={{ color: "#555" }}>
+          <p className="text-sm mt-2" style={{ color: `${accent}CC` }}>
             {qr.brandedLandingMessage}
           </p>
         )}
@@ -53,7 +57,7 @@ export default async function IntroPage({ params }: { params: Promise<{ code: st
         >
           {qr.brandedLandingButton || "Continua"} →
         </a>
-        <p className="text-xs mt-3" style={{ color: "#888" }}>
+        <p className="text-xs mt-3" style={{ color: `${accent}99` }}>
           Reindirizzamento automatico…
         </p>
       </div>
