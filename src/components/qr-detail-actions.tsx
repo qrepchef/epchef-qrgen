@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { deleteQrAction, toggleQrActiveAction } from "@/app/dashboard/actions";
+import { deleteQrAction, duplicateQrAction, toggleQrActiveAction } from "@/app/dashboard/actions";
 
 export function QrDetailActions({
   id,
@@ -52,6 +52,15 @@ export function QrDetailActions({
           </a>
         </div>
       </details>
+      <button
+        type="button"
+        disabled={pending}
+        onClick={() => start(() => duplicateQrAction(id))}
+        className="btn btn-secondary"
+        title="Crea una copia con un nuovo short code (il QR originale non viene toccato)"
+      >
+        Duplica
+      </button>
       <button
         type="button"
         disabled={pending || locked}

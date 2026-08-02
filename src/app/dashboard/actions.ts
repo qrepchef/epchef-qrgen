@@ -233,6 +233,61 @@ export async function deleteQrAction(id: string) {
   redirect("/dashboard");
 }
 
+export async function duplicateQrAction(id: string) {
+  const session = await auth();
+  if (!session?.user) throw new Error("Unauthorized");
+  const qr = await prisma.qrCode.findFirst({ where: { id, userId: session.user.id } });
+  if (!qr) throw new Error("Not found");
+
+  // Copia design e contenuti; MAI lo shortCode: il duplicato è un QR nuovo,
+  // con un codice (e quindi un QR grafico) diverso dall'originale.
+  const copy = await prisma.qrCode.create({
+    data: {
+      userId: session.user.id,
+      name: `${qr.name} (copia)`.slice(0, 120),
+      type: qr.type,
+      contentType: qr.contentType,
+      targetUrl: qr.targetUrl,
+      payloadJson: qr.payloadJson,
+      shortCode: qr.type === "dynamic" ? await generateUniqueShortCode() : null,
+      isActive: true,
+      passwordHash: qr.passwordHash,
+      expiresAt: qr.expiresAt,
+      scanLimit: qr.scanLimit,
+      utmSource: qr.utmSource,
+      utmMedium: qr.utmMedium,
+      utmCampaign: qr.utmCampaign,
+      utmTerm: qr.utmTerm,
+      utmContent: qr.utmContent,
+      useBrandedLanding: qr.useBrandedLanding,
+      brandedLandingMessage: qr.brandedLandingMessage,
+      brandedLandingButton: qr.brandedLandingButton,
+      targetUrlB: qr.targetUrlB,
+      splitB: qr.splitB,
+      feedbackPublicUrl: qr.feedbackPublicUrl,
+      feedbackHeading: qr.feedbackHeading,
+      feedbackThankYou: qr.feedbackThankYou,
+      feedbackCtaLabel: qr.feedbackCtaLabel,
+      feedbackCollectContact: qr.feedbackCollectContact,
+      fgColor: qr.fgColor,
+      bgColor: qr.bgColor,
+      gradient: qr.gradient,
+      dotStyle: qr.dotStyle,
+      cornerStyle: qr.cornerStyle,
+      logoDataUrl: qr.logoDataUrl,
+      logoSize: qr.logoSize,
+      logoPadding: qr.logoPadding,
+      logoRadius: qr.logoRadius,
+      logoBgColor: qr.logoBgColor,
+      errorLevel: qr.errorLevel,
+      // esclusi di proposito: shareToken (va rigenerato), locked/lockedAt (il duplicato nasce libero)
+    },
+  });
+
+  revalidatePath("/dashboard");
+  redirect(`/dashboard/${copy.id}`);
+}
+
 export async function generateShareTokenAction(id: string): Promise<{ token: string }> {
   const session = await auth();
   if (!session?.user) throw new Error("Unauthorized");
