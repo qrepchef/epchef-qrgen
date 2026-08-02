@@ -156,11 +156,22 @@ export async function updateQrAction(id: string, input: z.infer<typeof updateSch
     throw new Error("I QR dinamici supportano solo URL o Feedback.");
   }
 
+  // Cambio short code (solo QR dinamici): cambia URL e disegno del QR.
+  // Il builder manda customShortCode solo se diverso da quello attuale.
+  let nextShortCode: string | undefined;
+  if (parsed.customShortCode && parsed.customShortCode !== qr.shortCode) {
+    if (nextType !== "dynamic") throw new Error("Lo short code esiste solo per i QR dinamici.");
+    const taken = await prisma.qrCode.findUnique({ where: { shortCode: parsed.customShortCode } });
+    if (taken) throw new Error("Questo short code è già in uso. Scegline un altro.");
+    nextShortCode = parsed.customShortCode;
+  }
+
   await prisma.qrCode.update({
     where: { id },
     data: {
       name: parsed.name,
       type: parsed.type,
+      shortCode: nextShortCode,
       contentType: parsed.contentType,
       targetUrl: parsed.targetUrl,
       payloadJson:

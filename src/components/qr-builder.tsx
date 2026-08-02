@@ -141,7 +141,7 @@ export function QrBuilder({ initial, shortDomain, shortUrlBase }: { initial?: In
     initial?.logoBgColor && resolveBgMode(initial?.logoBgColor) === "custom" ? initial.logoBgColor : "#FFFFFF"
   );
 
-  const [customShortCode, setCustomShortCode] = useState("");
+  const [customShortCode, setCustomShortCode] = useState(initial?.shortCode ?? "");
 
   const initialExpires =
     initial?.expiresAt instanceof Date
@@ -330,7 +330,10 @@ export function QrBuilder({ initial, shortDomain, shortUrlBase }: { initial?: In
           logoPadding,
           logoRadius,
           logoBgColor,
-          customShortCode: !editing && type === "dynamic" && customShortCode.trim() ? customShortCode.trim() : null,
+          customShortCode:
+            type === "dynamic" && customShortCode.trim() && customShortCode.trim() !== (initial?.shortCode ?? "")
+              ? customShortCode.trim()
+              : null,
           utmSource: utmSource.trim() || null,
           utmMedium: utmMedium.trim() || null,
           utmCampaign: utmCampaign.trim() || null,
@@ -445,13 +448,13 @@ export function QrBuilder({ initial, shortDomain, shortUrlBase }: { initial?: In
               />
             </Field>
           )}
-          {!editing && type === "dynamic" && (
-            <Field label="Short code personalizzato (facoltativo)">
+          {type === "dynamic" && (
+            <Field label={editing ? "Short code" : "Short code personalizzato (facoltativo)"}>
               <div className="flex items-center gap-1 font-mono text-sm">
                 <span className="text-muted">{(shortUrlBase ?? "").replace(/^https?:\/\//, "")}/q/</span>
                 <input
                   type="text"
-                  placeholder="auto-generato"
+                  placeholder={editing ? "" : "auto-generato"}
                   value={customShortCode}
                   onChange={(e) => setCustomShortCode(e.target.value)}
                   className="input flex-1"
@@ -460,7 +463,9 @@ export function QrBuilder({ initial, shortDomain, shortUrlBase }: { initial?: In
                 />
               </div>
               <p className="text-xs text-muted mt-1">
-                Lascia vuoto per generare automaticamente. 4-30 caratteri, solo lettere/numeri/_/-. Non modificabile dopo la creazione.
+                {editing
+                  ? "⚠️ Cambiare lo short code cambia l'URL e il disegno del QR: le copie già stampate di QUESTO QR smettono di funzionare."
+                  : "Lascia vuoto per generare automaticamente. 4-30 caratteri, solo lettere/numeri/_/-."}
               </p>
             </Field>
           )}
